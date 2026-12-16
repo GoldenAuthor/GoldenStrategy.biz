@@ -712,6 +712,7 @@ nav .golden-strategy-logo{
 </style>
 <meta name="asset-delivery" content="images served as external files"/>
 
+<link href="site-forms.css" rel="stylesheet"><!-- SITE FORMS, remove with site-forms.js when Podia embed is ready -->
 </head>
 <body>
 
@@ -774,7 +775,14 @@ nav .golden-strategy-logo{
 </div><div class="expertise-panel"><div class="eyebrow ip-title">Proprietary Intelligences</div><ul class="ip-list"><li>Actionable Awareness Intelligence™</li><li>Golden Lens Approach©</li><li>Senior Solitaire™</li><li>Student Solitaire™</li><li>LAND™ Framework</li><li class="combined-ip">The Five Box Method™ Care Intelligence System™</li><li>Student Elevation Architecture™</li></ul><div class="eyebrow credentials-title">Certifications</div><div class="credentials-grid"><div class="credential">Certified Senior Advisor® (CSA)</div><div class="credential">Certified Business<br>Coach</div><div class="credential">Certified Life<br>Coach</div><div class="credential">Certified Nutrition<br>Coach</div><div class="credential">Certified Holobody<br>Coach</div><div class="credential">Bioengineering<br>Cert</div></div></div></div></section>
 <section class="masterclass-teaser"><div class="wrap teaser-grid"><div><div class="eyebrow">Coming Fall 2026</div><h2>The intelligence behind better decisions</h2><div class="teaser-lines"><span>Know what to do</span><span>Know what not to do</span><span>Know how to approach what comes next</span></div></div><div class="teaser-action"><p>On-demand masterclasses for families who need Tiffany’s frameworks, clarity, and next-step intelligence in a flexible format.</p><a class="btn btn-primary" href="masterclasses.html">Explore Tiffany’s Masterclasses</a></div></div></section><section class="contact" id="contact"><div class="wrap"><div class="header"><div class="eyebrow">Start Here</div><h2 class="section-title">Book an Intelligence Briefing</h2><p class="lead">Choose the pathway that best matches the people you are responsible for protecting</p></div><div class="contact-options"><div class="contact-card"><h3>Healthcare + Care Communities</h3><p>Keynotes bulk book implementation staff training onboarding intelligence and executive advisory</p></div><div class="contact-card"><h3>Universities + Colleges</h3><p>Campus diagnostics Student Elevation Architecture™ LAND™ training and leadership keynotes</p></div><a class="contact-card contact-card-link" href="private-care-intelligence.html"><h3>Private Care Intelligence</h3><p>Confidential curated strategy for families navigating high-stakes aging parent decisions, cognitive concerns, and complex transitions</p><span>Explore Private Care Intelligence →</span></a></div>
 
-<div data-booking-form id="booking-form"></div>
+<!-- ===== CONTACT FORM START, replaces the dead Kajabi booking embed =====
+     TO RESTORE: rename data-booking-form-disabled back to data-booking-form
+     and delete the inner data-site-form div. booking-form.js skips this
+     container while the attribute is renamed, so it makes no Kajabi request. -->
+<div data-booking-form-disabled id="booking-form">
+<div data-site-form="contact" data-site-form-page="Home page, Book Tiffany"></div>
+</div>
+<!-- ===== CONTACT FORM END ===== -->
 
 </div></section>
 <section class="newsletter" id="newsletter"><div class="wrap newsletter-grid"><div><div class="newsletter-brand"><img alt="Golden Strategy" class="golden-strategy-logo newsletter-logo" src="https://images.squarespace-cdn.com/content/v1/67017efaf00a0b7647706177/1728151317605-AA6DP19JDAZ0BQ6E9QAD/Golden.png?format=1500w"></div><div class="eyebrow" style="color:#080808">The Intelligence Brief</div><h2>For Leaders Who Refuse to Choose the Process Over Their People</h2><p>Receive sharp, practical observations on senior care, campus belonging, hidden risk, onboarding, and the human intelligence traditional systems overlook. Opt in with the <strong>Get the brief</strong> checkbox on the booking form.</p></div><div class="newsletter-form"><a class="btn btn-primary" href="#get-the-brief">Get the Brief</a></div></div></section>
@@ -860,7 +868,24 @@ nav .golden-strategy-logo{
         <p class="fbm-resource-intro">Complete the form below and we’ll send your guide directly to your inbox.</p>
 
         <!-- DEVELOPER: route to Vercel server-side handler, then Kajabi. Do not expose accepted source terms client-side. -->
- <script src=https://tiffany-golden.mykajabi.com/forms/2149688186/embed.js></script>
+ <!-- ===== PODIA EMAIL FORM START =====
+     Replaces the dead Kajabi embed. This is Podia's own embedded email form
+     markup (list 1304442), with this site's classes added so it matches the
+     page. Plain HTML, no JavaScript, so it keeps working even if a script fails.
+     TO CHANGE LISTS: change the id in the action URL.
+     TO REMOVE: delete this block. Styling lives in site-forms.css. -->
+<form class="site-form" action="https://tiffanygolden.podia.com/email_lists/1304442/subscriptions" accept-charset="UTF-8" method="post">
+  <div class="site-form__field">
+    <label class="site-form__label" for="podia-guide-name">Your name</label>
+    <input class="site-form__input" id="podia-guide-name" type="text" name="name" autocomplete="name" />
+  </div>
+  <div class="site-form__field">
+    <label class="site-form__label" for="podia-guide-email">Email</label>
+    <input class="site-form__input" id="podia-guide-email" type="email" name="email" required="required" autocomplete="email" />
+  </div>
+  <button class="site-form__button" type="submit">Send me the guide</button>
+</form>
+<!-- ===== PODIA EMAIL FORM END ===== -->
 
         <p class="fbm-delivery">We’ll deliver your complimentary guide directly to your inbox.</p>
         <p class="fbm-delivery fbm-reach">Reach Me Here: <a href="mailto:tiffany@goldenstrategy.biz" style="color:inherit">tiffany@goldenstrategy.biz</a></p>
@@ -1026,5 +1051,7 @@ nav .golden-strategy-logo{
 
 </script>
 
+<!-- CONTACT FORM, see site-forms.js for removal steps -->
+<script src="site-forms.js"></script>
 </body>
 </html>

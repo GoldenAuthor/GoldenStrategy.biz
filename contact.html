@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="header-fotter.css" rel="stylesheet">
     <link href="about.css" rel="stylesheet">
-  </head>
+  <link href="site-forms.css" rel="stylesheet"><!-- SITE FORMS, remove with site-forms.js when Podia embed is ready -->
+</head>
   <body>
     <nav>
 	<div class="wrap nav-inner"><div class="brand"><div aria-label="Golden Strategy" class="golden-brand-lockup"><a href="index.html"><img alt="Golden Strategy" class="golden-strategy-logo" src="https://images.squarespace-cdn.com/content/v1/67017efaf00a0b7647706177/1728151317605-AA6DP19JDAZ0BQ6E9QAD/Golden.png?format=1500w">
@@ -47,7 +48,9 @@
                   <path d="M1 1L13 13M13 1L1 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
                 </svg>
               </button>
-              <script src="https://tiffany-golden.mykajabi.com/forms/2149687304/embed.js"></script><div class="curated-privacy">
+              <!-- ===== CONTACT FORM START, replaces the dead Kajabi embed. Delete this whole block when the Podia embed is ready ===== -->
+<div data-site-form="contact" data-site-form-page="Contact page"></div>
+<!-- ===== CONTACT FORM END ===== --><div class="curated-privacy">
       Your information is kept strictly confidential.
       <strong>We protect your privacy as much as you protect your people.</strong>
     </div>
@@ -126,5 +129,7 @@
         });
       })();
     </script>
-  </body>
+  <!-- CONTACT FORM, see site-forms.js for removal steps -->
+<script src="site-forms.js"></script>
+</body>
 </html>

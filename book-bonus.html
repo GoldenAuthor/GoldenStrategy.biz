@@ -11,7 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="header-fotter.css" rel="stylesheet">
     <link href="about.css" rel="stylesheet">
-  </head>
+  <link href="site-forms.css" rel="stylesheet"><!-- SITE FORMS, remove with site-forms.js when Podia embed is ready -->
+</head>
   <body>
     <nav>
 	<div class="wrap nav-inner"><div class="brand"><div aria-label="Golden Strategy" class="golden-brand-lockup"><a href="index.html"><img alt="Golden Strategy" class="golden-strategy-logo" src="https://images.squarespace-cdn.com/content/v1/67017efaf00a0b7647706177/1728151317605-AA6DP19JDAZ0BQ6E9QAD/Golden.png?format=1500w">
@@ -43,7 +44,24 @@
         <h2>Claim Your <span class="gold">Book Bonus.</h2>
         <p>Verify your purchase of The Five Box Method™ for Moving Aging Parents to unlock the companion bonus materials — free, as our thank-you for bringing Tiffany's system into your home.</p>
 		<div class="bookbonusform">
-		<script src="https://tiffany-golden.mykajabi.com/forms/2149687312/embed.js"></script>
+		<!-- ===== PODIA EMAIL FORM START =====
+     Replaces the dead Kajabi embed. This is Podia's own embedded email form
+     markup (list 1304442), with this site's classes added so it matches the
+     page. Plain HTML, no JavaScript, so it keeps working even if a script fails.
+     TO CHANGE LISTS: change the id in the action URL.
+     TO REMOVE: delete this block. Styling lives in site-forms.css. -->
+<form class="site-form" action="https://tiffanygolden.podia.com/email_lists/1304442/subscriptions" accept-charset="UTF-8" method="post">
+  <div class="site-form__field">
+    <label class="site-form__label" for="podia-bonus-name">Your name</label>
+    <input class="site-form__input" id="podia-bonus-name" type="text" name="name" autocomplete="name" />
+  </div>
+  <div class="site-form__field">
+    <label class="site-form__label" for="podia-bonus-email">Email</label>
+    <input class="site-form__input" id="podia-bonus-email" type="email" name="email" required="required" autocomplete="email" />
+  </div>
+  <button class="site-form__button" type="submit">Unlock my bonuses</button>
+</form>
+<!-- ===== PODIA EMAIL FORM END ===== -->
 		</div>
     </div>
     </section>

@@ -1,0 +1,152 @@
+/* =========================================================================
+   SITE FORMS  ::  STYLING
+   Built 2026-12-16 by Hawkins Tech Consulting
+
+   Styles every form on the site, both kinds:
+
+   1. The contact and booking forms, built by site-forms.js and submitted
+      to Tiffany's inbox through Web3Forms.
+   2. The Podia email signup forms, which are plain HTML written directly
+      into the book popup, the book bonus page and the masterclass
+      waitlist. Those carry these same classes so both kinds look alike.
+
+   Because the Podia forms depend on this file but not on site-forms.js,
+   every page loads this stylesheet, while only the four pages with a
+   contact form load the script.
+
+   Colours follow the site's --gold variable, falling back to #cbaa4d.
+   ========================================================================= */
+
+.site-form {
+  margin: 26px auto 0;
+  text-align: left;
+}
+
+.site-form__notice {
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border: 1px dashed var(--gold, #cbaa4d);
+  border-radius: 10px;
+  color: var(--gold, #cbaa4d);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  text-align: center;
+}
+
+.site-form__field {
+  margin-bottom: 16px;
+}
+
+.site-form__label {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--gold, #cbaa4d);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-form__input,
+.site-form__textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(203, 170, 77, 0.45);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.site-form__textarea {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.site-form__input::placeholder,
+.site-form__textarea::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.site-form__input:focus,
+.site-form__textarea:focus {
+  outline: none;
+  border-color: var(--gold, #cbaa4d);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.site-form__input[aria-invalid="true"],
+.site-form__textarea[aria-invalid="true"] {
+  border-color: #e0756a;
+}
+
+.site-form__error {
+  display: none;
+  margin-top: 6px;
+  color: #e0756a;
+  font-size: 0.82rem;
+}
+
+.site-form__error.is-visible {
+  display: block;
+}
+
+.site-form__button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 15px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--gold, #cbaa4d);
+  color: #0b0b0a;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.18s ease;
+}
+
+.site-form__button:hover {
+  filter: brightness(1.08);
+}
+
+.site-form__button[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.site-form__status {
+  margin-top: 16px;
+  color: #fff;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.site-form__status--ok {
+  color: var(--gold, #cbaa4d);
+  font-weight: 700;
+}
+
+/* Honeypot: hidden from people, visible to bots that fill every field */
+.site-form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .site-form__input,
+  .site-form__textarea {
+    font-size: 16px; /* stops iOS zooming on focus */
+  }
+}

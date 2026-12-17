@@ -173,9 +173,16 @@
     if (!el.id) el.id = "booking-form";
     el.innerHTML = shellMarkup();
     var host = el.querySelector("[data-kajabi-host]");
-    loadKajabi(host, function () {
-      watchForForm(el);
-    });
+    if (!host) return;
+
+    /* The Kajabi form this card used to load went away with the Kajabi
+       account, which left the card empty. The panel itself is Tiffany's
+       design and is untouched: only the form inside the card is replaced,
+       and site-forms.js builds it. */
+    host.setAttribute("data-site-form", "contact");
+    host.setAttribute("data-site-form-page", "Home page, Book Tiffany panel");
+    host.setAttribute("data-site-form-button", "Send");
+    if (window.GoldenSiteForms) window.GoldenSiteForms.build(host, 0);
   }
 
   function enhanceExistingKajabi() {

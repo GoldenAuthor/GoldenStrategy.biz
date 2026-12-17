@@ -56,12 +56,38 @@
   var IS_CONFIGURED =
     FORM_ENDPOINT.indexOf("http") === 0 && ACCESS_KEY.indexOf("-") > 0;
 
-  var FIELDS = [
-    { name: "name", label: "Your name", type: "text", required: true, autocomplete: "name" },
-    { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
-    { name: "organization", label: "Organization (optional)", type: "text", required: false, autocomplete: "organization" },
-    { name: "message", label: "How I can help", type: "textarea", required: true }
-  ];
+  /* Two field sets.
+     "contact" is the general enquiry form, used by the booking panel on the
+     home page and by the contact and private care pages.
+     "book" is the Reader Resource Guide activation inside the book popup.
+     Its four fields are specified in Tiffany's "Book Order Pop Up" document,
+     Version 2, under FORM. "Where did you get your copy?" is deliberately a
+     free text field: the retailer and event options are validated privately
+     rather than listed on the page. */
+  var FIELD_SETS = {
+    contact: [
+      { name: "name", label: "Your name", type: "text", required: true, autocomplete: "name" },
+      { name: "email", label: "Email", type: "email", required: true, autocomplete: "email" },
+      { name: "organization", label: "Organization (optional)", type: "text", required: false, autocomplete: "organization" },
+      { name: "message", label: "How I can help", type: "textarea", required: true }
+    ],
+    book: [
+      { name: "first_name", label: "First name", type: "text", required: true, autocomplete: "given-name" },
+      { name: "email", label: "Email address", type: "email", required: true, autocomplete: "email" },
+      { name: "purchase_source", label: "Where did you get your copy?", type: "text", required: true },
+      { name: "order_number", label: "Order / Receipt / Verification #", type: "text", required: true }
+    ]
+  };
+
+  var SUBJECTS = {
+    contact: "New enquiry from goldenstrategy.biz",
+    book: "Reader Resource Guide activation from goldenstrategy.biz"
+  };
+
+  var DONE_TEXT = {
+    contact: "Thank you. Your message is on its way and Tiffany will be in touch.",
+    book: "Thank you. Your copy is being verified and your Reader Resource Guide will follow by email."
+  };
 
   function el(tag, cls, attrs) {
     var node = document.createElement(tag);
@@ -114,7 +140,14 @@
   }
 
   function build(slot, index) {
-    var uid = "contact-" + index;
+    /* Guard: the booking panel builds its own slot the moment it mounts, and
+       init() may also reach that slot. Whichever runs first wins. */
+    if (slot.getAttribute("data-site-form-built") === "1") return;
+    slot.setAttribute("data-site-form-built", "1");
+
+    var kind = slot.getAttribute("data-site-form") === "book" ? "book" : "contact";
+    var fields = FIELD_SETS[kind];
+    var uid = kind + "-" + (index || 0);
     var buttonText = slot.getAttribute("data-site-form-button") || "Send";
     var form = el("form", "site-form", { novalidate: "novalidate" });
 
@@ -124,7 +157,7 @@
       form.appendChild(notice);
     }
 
-    FIELDS.forEach(function (spec) { form.appendChild(buildField(spec, uid)); });
+    fields.forEach(function (spec) { form.appendChild(buildField(spec, uid)); });
 
     /* Honeypot. "botcheck" is the name Web3Forms recognises, so a filled-in
        value is rejected at their end as well as here, and it never appears
@@ -159,7 +192,7 @@
 
       var payload = new FormData(form);
       payload.append("access_key", ACCESS_KEY);
-      payload.append("subject", "New enquiry from goldenstrategy.biz");
+      payload.append("subject", SUBJECTS[kind]);
       payload.append("from_name", "Golden Strategy website");
       payload.append("Page", slot.getAttribute("data-site-form-page") || document.title);
 
@@ -176,7 +209,7 @@
           );
           button.style.display = "none";
           status.className = "site-form__status site-form__status--ok";
-          status.textContent = "Thank you. Your message is on its way and Tiffany will be in touch.";
+          status.textContent = DONE_TEXT[kind];
         })
         .catch(function () {
           button.disabled = false;
@@ -190,7 +223,7 @@
   }
 
   function init() {
-    var slots = document.querySelectorAll('[data-site-form="contact"]');
+    var slots = document.querySelectorAll("[data-site-form]");
     if (!slots.length) return;
     if (!IS_CONFIGURED && window.console && console.warn) {
       console.warn(
@@ -201,6 +234,10 @@
     }
     Array.prototype.forEach.call(slots, build);
   }
+
+  /* booking-form.js builds its own slot as soon as its panel mounts, so the
+     API is published before init runs. */
+  window.GoldenSiteForms = { build: build, init: init };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

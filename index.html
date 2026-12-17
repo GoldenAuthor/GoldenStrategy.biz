@@ -71,6 +71,8 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
 .fbm-order:hover{filter:brightness(.96)}
 .fbm-amazon-note{margin:8px 0 0;text-align:center;font-size:14px;color:#111}
 .fbm-book-flat{perspective:none}
+.fbm-badges{display:flex;justify-content:center;align-items:center;gap:14px;margin:16px 0 0;flex-wrap:wrap}
+.fbm-badge{display:block;width:72px;height:auto}
 .fbm-book-flat-img{display:block;width:100%;height:auto}
 
 /* RIGHT: RESOURCE GUIDE */
@@ -88,7 +90,7 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
   .fbm-grid{grid-template-columns:1fr}.fbm-book-panel{padding:34px 28px 28px}.fbm-resource-panel{padding:45px 34px 36px}.fbm-close{background:rgba(0,0,0,.7)}
 }
 @media(max-width:600px){
-  .fbm-modal{padding:8px}.fbm-dialog{max-height:97vh}.fbm-headline .line1{font-size:29px}.fbm-headline .line2{font-size:41px}.fbm-book-content{grid-template-columns:1fr}.fbm-book3d{width:205px}.fbm-pillar h3{font-size:20px}.fbm-signature{font-size:18px}.fbm-resource-panel h2{font-size:28px}.fbm-resource-panel{padding:42px 22px 30px}.fbm-footer{font-size:17px}
+  .fbm-badges{gap:10px}.fbm-badge{width:58px}.fbm-modal{padding:8px}.fbm-dialog{max-height:97vh}.fbm-headline .line1{font-size:29px}.fbm-headline .line2{font-size:41px}.fbm-book-content{grid-template-columns:1fr}.fbm-book3d{width:205px}.fbm-pillar h3{font-size:20px}.fbm-signature{font-size:18px}.fbm-resource-panel h2{font-size:28px}.fbm-resource-panel{padding:42px 22px 30px}.fbm-footer{font-size:17px}
 }
 /* v57 controlled refinements */
 .hero-copy{padding:40px 4.4vw 44px 3vw;justify-content:flex-start}
@@ -855,6 +857,11 @@ nav .golden-strategy-logo{
         <!-- DEVELOPER: replace AMAZON_URL with final Amazon book detail-page URL. -->
         <a class="fbm-order" href="https://www.amazon.com/dp/B0HDGXZC1H/" target="_blank" rel="noopener">ORDER YOUR COPY</a>
         <p class="fbm-amazon-note">Sold at Amazon &amp; Barnes &amp; Noble<br>Select Indie Bookstores</p>
+        <div class="fbm-badges">
+          <img class="fbm-badge" src="amazon-best-seller.webp" alt="Amazon Best Seller" width="142" height="144">
+          <img class="fbm-badge" src="amazon-hot-release.webp" alt="Amazon Hot Release" width="142" height="144">
+          <img class="fbm-badge" src="amazon-top-release.webp" alt="Amazon Top Release" width="136" height="139">
+        </div>
       </section>
 
       <section class="fbm-resource-panel" aria-label="Complimentary Reader Resource Guide">

@@ -83,6 +83,9 @@ img{display:block;max-width:100%}
 .art-break img{width:100%;max-width:390px;justify-self:end}
 .art-break .copy{max-width:560px}
 .art-break .copy p{font-family:var(--display-font);font-size:clamp(26px,2.35vw,36px);line-height:1.4;margin:0;color:#fff}
+.art-break .art-quote{margin:0;border:0;padding:0}
+.art-break .art-quote-cite{display:block;margin-top:18px;font-style:normal;font-size:clamp(14px,1.05vw,16px);letter-spacing:.08em;text-transform:uppercase;color:#d0ceca}
+.art-break .art-quote-cite::before{content:"\2014\00a0"}
 
 
 /* Executive proof block — same body face/size; weight + border carry emphasis */
@@ -372,7 +375,7 @@ img{display:block;max-width:100%}
         <p class="hero-kicker">Our aging parents. Our college students. Your people.</p>
       </div>
     </div>
-    <div class="hero-art"><img src="tg-blacktop-plain.webp" alt="Tiffany Golden" width="1400" height="1490"></div>
+    <div class="hero-art"><img src="tg-bluetop-painting.webp" alt="Tiffany Golden" width="1400" height="1430"></div>
   </div>
 </section>
 
@@ -387,7 +390,7 @@ img{display:block;max-width:100%}
 
   <div class="art-break">
     <img src="quote-inset.png" alt="Tiffany’s work doesn’t just transform organizations. It permanently rewires what leaders are capable of seeing.">
-    <div class="copy"><p>What sets her apart is not simply her compassion or determination, it is her wisdom. She sees what others miss.</p></div>
+    <div class="copy"><blockquote class="art-quote"><p>“What sets her apart is not simply her compassion or determination, it is her wisdom. She sees what others miss.”</p><cite class="art-quote-cite">Charlie Bloom, 45-year industry veteran</cite></blockquote></div>
   </div>
 
   <div class="divider"><span></span><i></i><span></span></div>

@@ -739,7 +739,7 @@ nav .golden-strategy-logo{
 <main>
 <section class="hero">
 <div class="portrait">
-<img alt="Tiffany Golden" src="tg-bluetop-painting.webp" width="1400" height="1430">
+<img alt="Tiffany Golden" src="TiffanyGoldenHomePage1600w.webp" width="1600" height="2400">
 <div class="portrait-card"><div class="eyebrow">Actionable Awareness Intelligence™</div><h3>Human intelligence your systems were never built to see</h3><p>I spot it. We transform it.</p></div>
 </div>
 <aside aria-label="Hidden suffering indicators" class="stat-rail">
@@ -874,11 +874,17 @@ nav .golden-strategy-logo{
      page. Plain HTML, no JavaScript, so it keeps working even if a script fails.
      TO CHANGE LISTS: change the id in the action URL.
      TO REMOVE: delete this block. Styling lives in site-forms.css. -->
-<!-- Reader Resource Guide activation. Fields are specified in Tiffany's
-     "Book Order Pop Up" document, Version 2, under FORM. This one goes to
-     her inbox rather than Podia, because Podia only accepts a name and an
-     email and cannot carry the purchase source or verification number. -->
-<div data-site-form="book" data-site-form-page="Home page, book popup" data-site-form-button="Activate my guide"></div>
+<!-- Reader Resource Guide signup. Tiffany chose Podia on 17 Dec so names and
+     emails land on her list automatically. Podia accepts only a name and an
+     email, so there is no order number field; she is keeping the popup for
+     about a month and preferred that to combining lists by hand. -->
+<form class="site-form" action="https://tiffanygolden.podia.com/email_lists/1304442/subscriptions" accept-charset="UTF-8" method="post">
+  <div class="site-form__field"><label class="site-form__label" for="podia-guide-name">First name</label>
+  <input class="site-form__input" id="podia-guide-name" type="text" name="name" autocomplete="given-name" /></div>
+  <div class="site-form__field"><label class="site-form__label" for="podia-guide-email">Email address</label>
+  <input class="site-form__input" id="podia-guide-email" type="email" name="email" required="required" autocomplete="email" /></div>
+  <button class="site-form__button" type="submit">Activate my guide</button>
+</form>
 <!-- ===== PODIA EMAIL FORM END ===== -->
 
         <p class="fbm-delivery">We’ll deliver your complimentary guide directly to your inbox.</p>

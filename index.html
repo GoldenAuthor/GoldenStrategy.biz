@@ -425,6 +425,23 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
 .newsletter .newsletter-form{justify-content:flex-end}
 .newsletter .newsletter-grid h2{font-size:clamp(1.7rem,3.06vw,3.6rem)!important}
 .newsletter .newsletter-grid p{font-size:.99rem!important}
+/* The site already stacked .newsletter-grid at 1180px and below, but the two
+   column rule above is a two class selector at the top level, so it outranked
+   that and kept 7fr 3fr on phones. The text column collapsed to a sliver and
+   the headline broke one word per line. This restores the original stacking at
+   the site's own breakpoint, so the copy sits above the button, and eases the
+   side padding so a 390px screen is not giving 80px to margins. */
+@media(max-width:1180px){
+  .newsletter .newsletter-grid{grid-template-columns:1fr;gap:20px;padding:26px clamp(20px,4vw,40px)}
+  .newsletter .newsletter-form{justify-content:flex-start}
+}
+/* Book section: the two buttons sit in a bare <p> separated only by a
+   whitespace character. Side by side that reads as a small gap, but once they
+   wrap onto separate lines on a phone the whitespace collapses and they touch.
+   Flex with an asymmetric gap gives 14px between the rows when they stack and
+   keeps roughly the original 6px between them when they sit side by side, so
+   the desktop spacing is effectively unchanged. */
+.book .features + p{display:flex;flex-wrap:wrap;align-items:center;gap:14px 6px}
 .ip-title{font-size:1rem!important;font-weight:900!important;text-align:center!important;display:flex;align-items:center;justify-content:center;gap:10px}
 .ip-title:before,.ip-title:after{content:'✦';color:var(--gold);font-size:1.05rem}
 .book p strong em{font-weight:900!important;font-style:italic!important;color:#fff!important}

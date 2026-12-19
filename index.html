@@ -387,6 +387,12 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
 .hero .hero-copy .authority{padding-bottom:8px!important;margin-bottom:10px!important}
 .hero .hero-copy .promise{margin-bottom:12px!important}
 .hero .hero-copy h1{margin-bottom:16px!important}
+/* Headline lines were touching. Georgia's descender (.21em) plus the next line's
+   ascender (.75em) occupy .96em, which was exactly the line-height, so the g of
+   Suffering met the l of Plain. 1.03 gives about 5px of daylight at a 1920
+   viewport and scales with the type. Mobile uses the same ratio below 901px,
+   where the 901px block does not reach. */
+@media(max-width:900px){.hero .hero-copy h1{line-height:1.03!important}}
 /* The CHOOSE YOUR PATHWAY label was wrapping, leaving BRIEFING on its own line.
    It is set to 1.05rem !important by a .hero-copy rule, so overriding needs a
    two class selector. Measured at a 1440 viewport: the label needs 783px on one
@@ -520,7 +526,7 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
   .hero-copy h1{
     margin:0 0 26px !important;
     font-size:clamp(2.85rem,3.7vw,4.55rem) !important;
-    line-height:.96 !important;
+    line-height:1.03 !important;
     max-width:none !important;
   }
   .hero-copy .risk-callout{

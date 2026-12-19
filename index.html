@@ -387,6 +387,14 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
 .hero .hero-copy .authority{padding-bottom:8px!important;margin-bottom:10px!important}
 .hero .hero-copy .promise{margin-bottom:12px!important}
 .hero .hero-copy h1{margin-bottom:16px!important}
+/* The CHOOSE YOUR PATHWAY label was wrapping to two lines on a narrower window.
+   It is set to 1.05rem !important by a .hero-copy rule, so overriding needs a
+   two class selector. Now it holds its current 16.8px on wide screens, where it
+   already fitted, and eases down as the window narrows so it stays on one line.
+   NOT MEASURED: the browser extension was refusing JavaScript when this was
+   written, so the 1.15vw figure is derived from a screenshot rather than from
+   the page. Worth confirming on a narrow window. */
+.hero .hero-copy .path-label{font-size:clamp(12px,1.15vw,16.8px)!important}
 .ip-title{font-size:1rem!important;font-weight:900!important;text-align:center!important;display:flex;align-items:center;justify-content:center;gap:10px}
 .ip-title:before,.ip-title:after{content:'✦';color:var(--gold);font-size:1.05rem}
 .book p strong em{font-weight:900!important;font-style:italic!important;color:#fff!important}

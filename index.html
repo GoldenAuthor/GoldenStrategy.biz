@@ -327,6 +327,21 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
 .silo-care .silo-main,.silo-campus .silo-main{font-size:clamp(1.72rem,2vw,2.2rem)!important;line-height:1.08!important}
 .roi{font-size:1.08rem!important;line-height:1.45!important}
 .silo > .btn{font-size:19px!important}
+/* Both briefing buttons, identical size and centred. They used to size to
+   their own text (align-self:flex-start), so Healthcare Intelligence Briefing
+   came out 51px wider than Campus Intelligence Briefing and wrapped to two
+   lines once the column got narrow. Now both take the same capped width,
+   centred in the card, with side padding and type that flex as the page
+   resizes instead of the label wrapping. The font only steps down below
+   roughly a 700px viewport, so at normal window sizes the label stays 19px. */
+.silo > .btn.btn-primary{align-self:center;width:100%;max-width:500px;white-space:nowrap;text-align:center;padding-left:clamp(14px,2.5vw,30px);padding-right:clamp(14px,2.5vw,30px);font-size:clamp(13px,2.7vw,19px)!important}
+/* Tiffany's Dec 18 markup on the Transform block: the TRANSFORM WITH TIFFANY
+   heading is gone, the services line steps up to carry it, and the intro line
+   spacing tightens. Together with her shorter copy this is what buys back the
+   vertical space to lift the BOOK buttons toward the fold. Scoped with the
+   parent class so these beat the earlier single class rules whatever the order. */
+.transform-cta .transform-services{font-size:1.05rem;margin-top:0;letter-spacing:.14em}
+.transform-block .transform-intro{line-height:1.3;margin-bottom:10px!important}
 .ip-title{font-size:1rem!important;font-weight:900!important;text-align:center!important;display:flex;align-items:center;justify-content:center;gap:10px}
 .ip-title:before,.ip-title:after{content:'✦';color:var(--gold);font-size:1.05rem}
 .book p strong em{font-weight:900!important;font-style:italic!important;color:#fff!important}
@@ -753,7 +768,7 @@ nav .golden-strategy-logo{
 <div class="promise">Protect Your People, P&amp;L, and Reputation.</div>
 <h1><span class="main-line">Your People. Suffering</span><span class="unseen-line">in Plain Sight... <em>Unseen.</em></span></h1>
 <div class="risk-callout"><h2>Hidden Isn’t Harmless</h2><p>What your systems <span class="gold">miss</span> becomes your <span class="gold">risk</span></p></div>
-<div class="transform-block"><div class="transform-cta">Transform With Tiffany<span class="transform-services">Speaking + Advisory + Workshops + Podcasts</span></div><p class="transform transform-intro">I transform <strong class="gold">Care Communities</strong> and <strong class="gold">University Campuses</strong> by adding the <strong class="gold">Human Intelligence</strong> traditional onboarding, assessments, and resources miss, revealing:</p><div class="reveal-boxes"><div class="reveal-box">Who is struggling</div><div class="reveal-box">Where belonging breaks down</div><div class="reveal-box">Where intervention must begin</div></div><p class="transform-final">Before suffering becomes an incident, transfer or withdrawal, turnover, or reputation hit.</p></div>
+<div class="transform-block"><div class="transform-cta"><span class="transform-services">Speaking + Advisory + Workshops + Podcasts</span></div><p class="transform transform-intro">I transform <strong class="gold">Care Communities</strong> + <strong class="gold">College Campuses</strong> with the <strong class="gold">Human Intelligence</strong> systems miss revealing:</p><div class="reveal-boxes"><div class="reveal-box">Who is struggling</div><div class="reveal-box">Where belonging breaks down</div><div class="reveal-box">Where intervention must begin</div></div><p class="transform-final">Before suffering becomes an incident, transfer or withdrawal, turnover, or reputation hit.</p></div>
 <div class="path-label">Choose Your Pathway · Book Your Complimentary Intelligence Briefing</div>
 <div class="path-buttons">
 <a class="btn btn-primary" href="#booking-form">Book Healthcare Briefing →</a>

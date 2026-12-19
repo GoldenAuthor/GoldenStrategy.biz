@@ -396,6 +396,20 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
    reflows anyway. An earlier 1.15vw here was estimated from a screenshot rather
    than measured and was too generous, which is why this comment carries numbers. */
 .hero .hero-copy .path-label{font-size:clamp(11px,1.0vw,16.8px)!important}
+/* Newsletter band, per Tiffany: she called it an enormous block taking too much
+   real estate. The gold was the full width section background; it now sits on an
+   inner rectangle 1120px wide with the section black behind it, leaving 160px of
+   black each side at 1440. Square corners to match the buttons. Columns go from
+   1.1fr .9fr (55/45) to 7fr 3fr, and the button is right aligned rather than
+   flush left, where it floated with 356px of empty gold to its right. Type is
+   15 percent down: h2 51.84 to 44.06px, paragraph 18.56 to 15.84px at 1440, the
+   h2 kept on a vw clamp so it stays proportional. Measured end to end: section
+   height 529 to 447, rectangle 1120 x 403. */
+.newsletter{background:var(--black)!important;padding:22px 0!important}
+.newsletter .newsletter-grid{background:var(--gold);max-width:1120px;padding:26px 40px;grid-template-columns:7fr 3fr;gap:40px}
+.newsletter .newsletter-form{justify-content:flex-end}
+.newsletter .newsletter-grid h2{font-size:clamp(1.7rem,3.06vw,3.6rem)!important}
+.newsletter .newsletter-grid p{font-size:.99rem!important}
 .ip-title{font-size:1rem!important;font-weight:900!important;text-align:center!important;display:flex;align-items:center;justify-content:center;gap:10px}
 .ip-title:before,.ip-title:after{content:'✦';color:var(--gold);font-size:1.05rem}
 .book p strong em{font-weight:900!important;font-style:italic!important;color:#fff!important}

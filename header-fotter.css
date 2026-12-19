@@ -343,6 +343,51 @@ body:has(.mobile-nav-active) .toggler-x-icon {
   }
 }
 
+/* Tiffany reported the BOOK TIFFANY button cut off on the right of the nav, and
+   had been zooming out four clicks to see the page "left to right with nothing
+   cut off". Measured: the nav cannot compress below 1280px, while available width
+   is viewport minus 2 x clamp(20px,4vw,60px). That left a dead band from about
+   1201px, where the hamburger used to begin, up to about 1391px, where the nav
+   finally fits. Inside it, flex-wrap:nowrap and white-space:nowrap stop the nav
+   adapting, so it overflows and BOOK TIFFANY is clipped: by 47px at 1340, 103px
+   at 1280 and 167px at 1210. Zooming out lifted her effective viewport above the
+   band, which is why it looked right to her that way.
+
+   The hamburger now begins at 1420, closing the band with about 27px of slack at
+   the boundary. Deliberately a separate block rather than editing the 1200px one,
+   because that block also stacks .footer-inner and .footer-brand, and the footer
+   should not change at these widths.
+
+   Longer term this wants fewer top level items or dropdowns: seven menu links,
+   three social icons and a button is a lot to hold on one line. */
+@media (max-width: 1420px) {
+  .nav-toggler {
+    display: block;
+  }
+
+  .nav-links,
+  .navigation-wraper {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navigation-wraper {
+    transform: translateX(-100%);
+    transition: all 0.3s ease-in;
+    width: 100%;
+    padding: 40px 30px;
+    background-color: #000;
+    position: fixed;
+    height: 100vh;
+    top: 95px;
+    right: 0;
+    justify-content: left;
+    align-items: flex-start;
+    gap: 30px;
+    border-top: 1px solid #cbaa4d42;
+  }
+}
+
 /* UPDATED GOLDEN STRATEGY TYPOGRAPHY (client v2 reference) */
 /* TYPOGRAPHY ONLY. Existing copy, layout, colors, graphics and H1 treatment are preserved. */
 

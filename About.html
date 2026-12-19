@@ -83,6 +83,9 @@ img{display:block;max-width:100%}
 .art-break img{width:100%;max-width:390px;justify-self:end}
 .art-break .copy{max-width:560px}
 .art-break .copy p{font-family:var(--display-font);font-size:clamp(26px,2.35vw,36px);line-height:1.4;margin:0;color:#fff}
+.art-break .art-quote{margin:0;border:0;padding:0}
+.art-break .art-quote-cite{display:block;margin-top:18px;font-style:normal;font-size:clamp(14px,1.05vw,16px);letter-spacing:.08em;text-transform:uppercase;color:#d0ceca}
+.art-break .art-quote-cite::before{content:"\2014\00a0"}
 
 
 /* Executive proof block — same body face/size; weight + border carry emphasis */
@@ -110,7 +113,7 @@ img{display:block;max-width:100%}
 
 .cta-wrap{border-top:1px solid var(--rule);padding:66px 28px 88px;text-align:center}
 .cta{font-family:'Arial Narrow',Impact,Haettenschweiler,sans-serif;font-stretch:condensed;font-size:clamp(52px,7vw,104px);line-height:.95;text-transform:uppercase;letter-spacing:.01em;margin:0;color:var(--white);font-weight:500}
-.cta-rule{width:120px;height:1px;background:var(--gold);margin:28px auto 0}
+.about-cta-line{text-align:center;margin:0 0 56px}.about-cta-button{display:inline-block;padding:16px 34px;background:var(--gold,#cbaa4d);color:#080808;text-decoration:none;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;border-radius:2px}.about-cta-button:hover{filter:brightness(1.08)}.cta-rule{width:120px;height:1px;background:var(--gold);margin:28px auto 0}
 
 @media (max-width:900px){
   .hero-grid{grid-template-columns:1fr;min-height:auto}
@@ -341,11 +344,12 @@ img{display:block;max-width:100%}
     .curated-card{padding:36px 26px 32px;border-radius:14px}
   }
 </style>
+<link href="site-forms.css" rel="stylesheet"><!-- SITE FORMS, remove with site-forms.js when Podia embed is ready -->
 </head>
 <body>
 <main>
 <nav>
-	<div class="wrap nav-inner"><div class="brand"><div aria-label="Golden Strategy" class="golden-brand-lockup"><a href="index.html"><img alt="Golden Strategy" class="golden-strategy-logo" src="https://images.squarespace-cdn.com/content/v1/67017efaf00a0b7647706177/1728151317605-AA6DP19JDAZ0BQ6E9QAD/Golden.png?format=1500w">
+	<div class="wrap nav-inner"><div class="brand"><div aria-label="Golden Strategy" class="golden-brand-lockup"><a href="index.html"><img alt="Golden Strategy" class="golden-strategy-logo" src="GoldenStrategyLogoHeader.webp">
 </a>
 </div></div>
 <div class="navigation-wraper">
@@ -367,11 +371,11 @@ img{display:block;max-width:100%}
     <div class="hero-copy">
       <div class="hero-copy-inner">
         <h1>Tiffany Golden, <span class="gold">CSA</span></h1>
-        <p>A balanced brain of boardroom brilliance, undeniable insight, and a compass of compassion and consciousness, Tiffany Golden is a Founder on a mission to end silent suffering for two of the most precious populations at defining chapters of life:</p>
+        <p>Decades of expertise across the spectrum of human intelligence, undeniable insight, and a compass of compassion and consciousness, Tiffany Golden is a Founder on a mission to end silent suffering for two of the most precious populations at defining chapters of life:</p>
         <p class="hero-kicker">Our aging parents. Our college students. Your people.</p>
       </div>
     </div>
-    <div class="hero-art"><img src="TG-Design-About.jpg" alt="Tiffany Golden"></div>
+    <div class="hero-art"><img src="tg-bluetop-painting.webp" alt="Tiffany Golden" width="1400" height="1430"></div>
   </div>
 </section>
 
@@ -386,7 +390,7 @@ img{display:block;max-width:100%}
 
   <div class="art-break">
     <img src="quote-inset.png" alt="Tiffany’s work doesn’t just transform organizations. It permanently rewires what leaders are capable of seeing.">
-    <div class="copy"><p>What sets her apart is not simply her compassion or determination, it is her wisdom. She sees what others miss.</p></div>
+    <div class="copy"><blockquote class="art-quote"><p>“What sets her apart is not simply her compassion or determination, it is her wisdom. She sees what others miss.”</p><cite class="art-quote-cite">Charlie Bloom, 45-year industry veteran</cite></blockquote></div>
   </div>
 
   <div class="divider"><span></span><i></i><span></span></div>
@@ -425,7 +429,7 @@ img{display:block;max-width:100%}
   <section class="story-section">
     <p>Her proprietary intelligence architectures—<strong><em>Actionable Awareness Intelligence™</em></strong>, <strong><em>Care Intelligence System™</em></strong>, <strong><em>Golden Lens GPS ©</em></strong>, and <strong>Student Elevation Architecture™</strong>—expose and resolve what every system hasn’t been built to detect nor protect.</p>
     <p>With 30 years forged at the intersection of strategy, human behavior, leadership, and lived experience, she has created proprietary intelligence architectures that don’t exist anywhere else in the world.</p>
-    <p>Her 2026 prescriptive <strong><em>The Five Box Method Care Intelligence System For Moving Aging Parents™</em></strong>, on-demand masterclasses, keynotes, and team training will expand this work.</p>
+    <p>Her 2026 prescriptive <strong><em>The Five Box Method Care Intelligence System For Moving Aging Parents™</em></strong>, on-demand masterclasses, keynotes, and team training expand this work.</p>
   </section>
 
   <div class="divider"><span></span><i></i><span></span></div>
@@ -444,16 +448,18 @@ img{display:block;max-width:100%}
 
 <section class="contact-booking-page" id="booking-form" style="border-top:0;padding-top:20px;">
   <div class="wrap">
-    <div data-booking-form></div>
+    <!-- Tiffany asked on 17 Dec for this to send people to the Transform panel
+     on the home page rather than repeat the form here. -->
+<p class="about-cta-line"><a class="about-cta-button" href="index.html#booking-form">Book Your Complimentary Intelligence Briefing</a></p>
   </div>
 </section>
 <footer>
       <div class="wrap footer-inner footer-v58">
         <div class="footer-brand">
-          <img alt="Golden Strategy" class="golden-strategy-logo footer-logo" src="https://images.squarespace-cdn.com/content/v1/67017efaf00a0b7647706177/1728151317605-AA6DP19JDAZ0BQ6E9QAD/Golden.png?format=1500w">
+          <img alt="Golden Strategy" class="golden-strategy-logo footer-logo" src="GoldenStrategyLogoHeader.webp">
           <strong>Tiffany Golden, CSA®</strong>
         </div>
-        <div>Senior Care Intelligence · Campus Systems Architecture · Private Care Intelligence</div>
+        <div>Senior Care Intelligence · Higher Education Intelligence · Private Care Intelligence</div>
         <div class="footer-socials">
           <a href="https://www.linkedin.com/in/tiffanygolden" rel="noopener" target="_blank" title="LinkedIn">
             <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -484,5 +490,7 @@ img{display:block;max-width:100%}
     </script>
 <script src="booking-form.js"></script>
 </main>
+<!-- CONTACT FORM, see site-forms.js for removal steps -->
+<script src="site-forms.js"></script>
 </body>
 </html>

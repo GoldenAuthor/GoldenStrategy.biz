@@ -37,6 +37,19 @@ h4 {
   width: min(1500px, 92vw);
   margin: auto;
 }
+/* The nav brand used to ride the centred 1500px wrap, so once a screen passed
+   about 1630px the logo drifted inward: 210px from the edge at 1920, 530px at
+   2560. Tiffany flagged it as oddly placed. The nav now spans the full width
+   with a steady left gutter, so the logo stays put whatever the screen. Below
+   1630px nothing changes, because a 92% centred box already leaves 4% a side.
+   Scoped to nav so the page content keeps its centred wrap. */
+nav .wrap {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding-left: clamp(20px, 4vw, 60px);
+  padding-right: clamp(20px, 4vw, 60px);
+}
 .eyebrow {
   font-size: 0.76rem;
   letter-spacing: 0.28em;
@@ -327,6 +340,117 @@ body:has(.mobile-nav-active) .toggler-x-icon {
     align-items: flex-start;
     gap: 30px;
     border-top: 1px solid #cbaa4d42;
+  }
+}
+
+/* Tiffany reported the BOOK TIFFANY button cut off on the right of the nav, and
+   had been zooming out four clicks to see the page "left to right with nothing
+   cut off". Measured: the nav cannot compress below 1280px, while available width
+   is viewport minus 2 x clamp(20px,4vw,60px). That left a dead band from about
+   1201px, where the hamburger used to begin, up to about 1391px, where the nav
+   finally fits. Inside it, flex-wrap:nowrap and white-space:nowrap stop the nav
+   adapting, so it overflows and BOOK TIFFANY is clipped: by 47px at 1340, 103px
+   at 1280 and 167px at 1210. Zooming out lifted her effective viewport above the
+   band, which is why it looked right to her that way.
+
+   The hamburger now begins at 1400, the lowest safe point: the nav cannot go
+   below 1280px and available width is 0.92 x viewport here, so it overflows from
+   1392 down. 1400 leaves 8px of slack; 1392 itself leaves under a pixel, which
+   any font rendering difference between machines could tip back into clipping.
+   Deliberately a separate block rather than editing the 1200px one, because that
+   block also stacks .footer-inner and .footer-brand, and the footer should not
+   change at these widths.
+
+   BOOK TIFFANY stays in the bar with the hamburger directly to its left, rather
+   than disappearing into the menu. The button sits inside .navigation-wraper in
+   the markup, which is the element being hidden, so it is lifted out with
+   position:fixed and visibility:visible. visibility is inheritable and a child
+   can override a hidden parent, which is what makes this work without editing
+   the markup on nine pages.
+
+   Three things this depends on, all of which bit during the build:
+
+   1. The panel must have transform:none in BOTH states. The global
+      .mobile-nav-active rule sets translateX(0%), and any transform makes the
+      panel the containing block for fixed children, which drags the button back
+      inside the menu the moment it opens.
+   2. The panel hides with visibility, not by being pushed off screen. Sliding a
+      narrow right anchored panel away added 273px of horizontal page overflow,
+      the same class of bug being fixed here.
+   3. The toggler offset assumes the button is 160px wide, which is set here
+      explicitly so the two stay a fixed 14px apart.
+
+   Longer term this wants fewer top level items or dropdowns: seven menu links,
+   three social icons and a button is a lot to hold on one line. */
+@media (max-width: 1400px) {
+  .nav-toggler {
+    display: block;
+    position: fixed;
+    top: 18px;
+    right: calc(clamp(20px, 4vw, 60px) + 174px);
+    z-index: 1002;
+  }
+
+  .nav-links,
+  .navigation-wraper {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navigation-wraper {
+    position: fixed;
+    top: 72px;
+    right: 0;
+    left: auto;
+    width: auto;
+    min-width: 260px;
+    max-width: 340px;
+    height: auto;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    padding: 22px 28px;
+    background-color: #000;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 16px;
+    border: 1px solid #cbaa4d42;
+    border-right: 0;
+    visibility: hidden;
+    z-index: 1001;
+    transform: none !important;
+  }
+
+  .navigation-wraper.mobile-nav-active {
+    visibility: visible;
+    transform: none !important;
+  }
+
+  .navigation-wraper > .btn.btn-primary {
+    visibility: visible;
+    position: fixed;
+    top: 14px;
+    right: clamp(20px, 4vw, 60px);
+    width: 160px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 15px;
+    z-index: 1002;
+  }
+}
+
+/* On phones the 160px button plus the toggler would collide with the logo: at a
+   375px viewport the logo ends at 148 and the toggler would start at 136. Shrink
+   the button and close the toggler offset to match. */
+@media (max-width: 600px) {
+  .navigation-wraper > .btn.btn-primary {
+    width: 120px;
+    font-size: 13px;
+    padding: 0 10px;
+  }
+
+  .nav-toggler {
+    right: calc(clamp(20px, 4vw, 60px) + 134px);
   }
 }
 

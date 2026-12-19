@@ -402,6 +402,15 @@ body .fbm-pillar ul li{margin:0;padding-left:8px;font-size:15.5px !important;lin
    reflows anyway. An earlier 1.15vw here was estimated from a screenshot rather
    than measured and was too generous, which is why this comment carries numbers. */
 .hero .hero-copy .path-label{font-size:clamp(11px,1.0vw,16.8px)!important}
+/* Phone sizes. The pathway label and the reveal boxes both use vw clamps tuned
+   for desktop, so on a 390px iPhone they bottom out at their floors, 11px and
+   14px, which reads too small. Fixed pixel sizes below 901px. Desktop is
+   untouched because the desktop rules live at 901px and up, and the clamps
+   above still govern there. */
+@media(max-width:900px){
+  .hero .hero-copy .path-label{font-size:15px!important}
+  .hero-copy .reveal-boxes .reveal-box{font-size:18px!important}
+}
 /* Newsletter band, per Tiffany: she called it an enormous block taking too much
    real estate. The gold was the full width section background; it now sits on an
    inner rectangle 1120px wide with the section black behind it, leaving 160px of
@@ -864,7 +873,7 @@ nav .golden-strategy-logo{
 <p>Through proprietary intelligence architectures, Tiffany helps leaders shift to recognize suffering earlier, protect belonging, and fundamentally change what their organizations notice, understand, and ultimately protect—choosing people over process, and awareness before consequence.</p>
 <a class="foreword-link about-link-btn" href="About.html">Read More →</a>
 </div><div class="expertise-panel"><div class="eyebrow ip-title">Proprietary Intelligences</div><ul class="ip-list"><li>Actionable Awareness Intelligence™</li><li>Golden Lens Approach©</li><li>Senior Solitaire™</li><li>Student Solitaire™</li><li>LAND™ Framework</li><li class="combined-ip">The Five Box Method™ Care Intelligence System™</li><li class="wide-ip">Student Elevation Architecture™</li></ul><div class="eyebrow credentials-title">Certifications</div><div class="credentials-grid"><div class="credential">Certified Senior Advisor® (CSA)</div><div class="credential">Certified Business<br>Coach</div><div class="credential">Certified Life<br>Coach</div><div class="credential">Certified Nutrition<br>Coach</div><div class="credential">Certified Holobody<br>Coach</div><div class="credential">Bioengineering<br>Cert</div></div></div></div></section>
-<section class="masterclass-teaser"><div class="wrap teaser-grid"><div><div class="eyebrow">Coming Fall 2026</div><h2>The intelligence behind better decisions</h2><div class="teaser-lines"><span>Know what to do</span><span>Know what not to do</span><span>Know how to approach what comes next</span></div></div><div class="teaser-action"><p>On-demand masterclasses for families who need Tiffany’s frameworks, clarity, and next-step intelligence in a flexible format.</p><a class="btn btn-primary" href="masterclasses.html">Explore Tiffany’s Masterclasses</a></div></div></section><section class="contact" id="contact"><div class="wrap"><div class="header"><div class="eyebrow">Start Here</div><h2 class="section-title">Book an Intelligence Briefing</h2><p class="lead">Choose the pathway that best matches the people you are responsible for protecting</p></div><div class="contact-options"><div class="contact-card"><h3>Healthcare + Care Communities</h3><p>Keynotes bulk book implementation staff training onboarding intelligence and executive advisory</p></div><div class="contact-card"><h3>Universities + Colleges</h3><p>Campus diagnostics Student Elevation Architecture™ LAND™ training and leadership keynotes</p></div><a class="contact-card contact-card-link" href="private-care-intelligence.html"><h3>Private Care Intelligence</h3><p>Confidential curated strategy for families navigating high-stakes aging parent decisions, cognitive concerns, and complex transitions</p><span>Explore Private Care Intelligence →</span></a></div>
+<section class="masterclass-teaser"><div class="wrap teaser-grid"><div><div class="eyebrow">Coming Fall 2026</div><h2>The intelligence behind better decisions</h2><div class="teaser-lines"><span>Know what to do</span><span>Know what not to do</span><span>Know how to approach what comes next</span></div></div><div class="teaser-action"><p>On-demand masterclasses for families who need Tiffany’s frameworks, clarity, and next-step intelligence in a flexible format.</p><a class="btn btn-primary" href="coming-soon.html">Explore Tiffany’s Masterclasses</a></div></div></section><section class="contact" id="contact"><div class="wrap"><div class="header"><div class="eyebrow">Start Here</div><h2 class="section-title">Book an Intelligence Briefing</h2><p class="lead">Choose the pathway that best matches the people you are responsible for protecting</p></div><div class="contact-options"><div class="contact-card"><h3>Healthcare + Care Communities</h3><p>Keynotes bulk book implementation staff training onboarding intelligence and executive advisory</p></div><div class="contact-card"><h3>Universities + Colleges</h3><p>Campus diagnostics Student Elevation Architecture™ LAND™ training and leadership keynotes</p></div><a class="contact-card contact-card-link" href="private-care-intelligence.html"><h3>Private Care Intelligence</h3><p>Confidential curated strategy for families navigating high-stakes aging parent decisions, cognitive concerns, and complex transitions</p><span>Explore Private Care Intelligence →</span></a></div>
 
 <!-- booking-form.js builds Tiffany's two column Transform panel here and
      fills the card inside it with the contact form from site-forms.js. -->
@@ -990,8 +999,12 @@ nav .golden-strategy-logo{
 (function(){
   const modal=document.querySelector('[data-fbm-modal]');
   if(!modal) return;
-  const close=()=>{modal.hidden=true;document.documentElement.style.overflow='';};
-  const open=()=>{modal.hidden=false;document.documentElement.style.overflow='hidden';requestAnimationFrame(()=>modal.querySelector('a,button,input')?.focus());};
+  /* Scroll lock must clear BOTH html and body. A second popup script lower down
+     locks body on auto-open, while this one only cleared html, so closing the
+     popup left body stuck at overflow:hidden and the page would not scroll
+     until a refresh. Setting and clearing both keeps the two in step. */
+  const close=()=>{modal.hidden=true;document.documentElement.style.overflow='';document.body.style.overflow='';};
+  const open=()=>{modal.hidden=false;document.documentElement.style.overflow='hidden';document.body.style.overflow='hidden';requestAnimationFrame(()=>modal.querySelector('a,button,input')?.focus());};
   modal.querySelector('[data-fbm-close]')?.addEventListener('click',close);
   modal.addEventListener('click',e=>{if(e.target===modal)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close();});
@@ -1061,6 +1074,7 @@ nav .golden-strategy-logo{
     lastFocused = document.activeElement;
     m.hidden = false;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     document.addEventListener('keydown', onKeydown, true);
 
     var closeBtn = m.querySelector('[data-fbm-close]');
@@ -1074,6 +1088,7 @@ nav .golden-strategy-logo{
     if (!m || m.hidden) return;
     m.hidden = true;
     document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     document.removeEventListener('keydown', onKeydown, true);
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
